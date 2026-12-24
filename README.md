@@ -11,7 +11,7 @@
 > `org.nucleusdb:nucleus-hibernate`.
 
 Hibernate's dialect for nucleus, over the Java driver's JDBC driver
-([`org.nucleusdb:nucleus-client`](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/drivers/java#jdbc), which it brings).
+([`org.nucleusdb:nucleus-client`](https://github.com/davidsarosi92/nucleus/blob/80ba2715aa649663832441e0bb68fbb8df64ede8/drivers/java#jdbc), which it brings).
 Hibernate ORM 7 (Spring Boot 4) and 6.6 (Spring Boot 3.5); Java 17+;
 a nucleus server 0.4.0 or later.
 
@@ -80,4 +80,4 @@ hibernate` runs it on Hibernate 7 and 6.6).
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this dialect is not bound
-by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/COPYRIGHT)).
+by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/80ba2715aa649663832441e0bb68fbb8df64ede8/COPYRIGHT)).
