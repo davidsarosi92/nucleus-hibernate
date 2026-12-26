@@ -11,7 +11,7 @@
 > `org.nucleusdb:nucleus-hibernate`.
 
 Hibernate's dialect for nucleus, over the Java driver's JDBC driver
-([`org.nucleusdb:nucleus-client`](https://github.com/davidsarosi92/nucleus/blob/80ba2715aa649663832441e0bb68fbb8df64ede8/drivers/java#jdbc), which it brings).
+([`org.nucleusdb:nucleus-client`](https://github.com/davidsarosi92/nucleus/blob/43c01c2d40b162852e5499ec1d4022f250e48d87/drivers/java#jdbc), which it brings).
 Hibernate ORM 7 (Spring Boot 4) and 6.6 (Spring Boot 3.5); Java 17+;
 a nucleus server 0.4.0 or later.
 
@@ -67,10 +67,10 @@ what differs:
 
 **Pessimistic locks** (`LockModeType.PESSIMISTIC_WRITE`, `SELECT … FOR
 UPDATE`) are nucleus's validated reads: nothing waits, and of two
-transactions that write what one of them locked, one fails at commit
+transactions that write what one of them locked, one fails
 with `40001` — retry it (Spring's `@Retryable`, or a loop).  `SKIP
-LOCKED` is refused: a queue's `CLAIM` takes rows for one worker
-(nucleus DOCS.md).  Optimistic locks (`@Version`) work as anywhere.
+LOCKED` needs nucleus 0.5.0 or later, on a single server; a queue's
+`TAKE` hands each task to one worker (nucleus DOCS.md, §8.3 and §8.45).  Optimistic locks (`@Version`) work as anywhere.
 
 Tests: `HibernateTest` (a plain main against a server at
 `NUCLEUS_HOST`/`NUCLEUS_PORT`; `scripts/driver-tests.sh <nucleus>
@@ -80,4 +80,4 @@ hibernate` runs it on Hibernate 7 and 6.6).
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this dialect is not bound
-by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/80ba2715aa649663832441e0bb68fbb8df64ede8/COPYRIGHT)).
+by it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/43c01c2d40b162852e5499ec1d4022f250e48d87/COPYRIGHT)).
